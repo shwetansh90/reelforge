@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReelForge</title>
+<link rel="stylesheet" href="style.css">
+
+<div id="start">
+  <section class="edit">
+    <h1>Cut a video by deleting words.</h1>
+    <p>Drop in a clip of someone talking. The long pauses, the ums and the false starts go first. Then you read what's left and cross out anything you don't want.</p>
+    <label class="drop" id="drop"><input type="file" id="file" accept="video/*"><b>Choose a clip</b><span>or drop it here. It stays on this computer.</span></label>
+    <fieldset class="line"><legend>They're speaking</legend><label><input type="radio" name="language" value="english" checked> English</label><label><input type="radio" name="language" value="hinglish"> Hindi and English mixed</label></fieldset>
+  </section>
+  <section class="make">
+    <h1>Or turn a script into a reel.</h1>
+    <p>One line is one scene. The wording picks the picture: try a number, a list with commas, or “this vs that”.</p>
+    <textarea id="script" rows="9" aria-label="Script" spellcheck="true"></textarea>
+    <div class="line"><button id="make" class="main">Make the reel</button><label id="ai" hidden><input type="checkbox" id="useai"> It's just an idea, write it for me</label></div>
+  </section>
+  <section class="recent" id="recent" hidden><h2>Pick up where you left off</h2><div id="recents"></div></section>
+</div>
+
+<div id="editor" hidden>
+  <div class="stage">
+    <div class="frame"><video id="video" playsinline preload="auto"></video><audio id="audio" preload="auto"></audio><canvas id="canvas" width="1080" height="1920"></canvas><p id="wait" role="status" hidden></p></div>
+    <div class="controls"><button id="play" aria-label="Play">Play</button><input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="Position"><output id="time">0:00</output></div>
+  </div>
+  <div class="panel">
+    <div class="top"><button id="back">All reels</button><div id="swatches" role="group" aria-label="Colours"></div><button id="export" class="main">Export video</button></div>
+    <p id="said" role="status"></p>
+    <form id="chat"><input id="ask" autocomplete="off" aria-label="Ask for a change" placeholder="Ask for a change: faster, make it blue, remove scene 3"><button>Do it</button></form>
+    <div id="body"></div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</html>

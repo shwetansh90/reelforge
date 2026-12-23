@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+pytest
+httpx
+mlx-whisper; sys_platform == "darwin" and platform_machine == "arm64"
